@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff2f7">
 <title>Maria & Luiz — Nosso Mundo ♡</title>
 
 <style>
@@ -17,7 +19,9 @@
   --text: #79556b;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -30,12 +34,21 @@ button {
   font-family: inherit;
   cursor: pointer;
   border: none;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button:active {
+  transform: scale(.97);
 }
 
 header {
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 100;
   background: #fffaf2ee;
   backdrop-filter: blur(10px);
   padding: 14px 5%;
@@ -63,6 +76,7 @@ header {
 .stats {
   display: flex;
   gap: 10px;
+  align-items: center;
 }
 
 .stat {
@@ -74,7 +88,7 @@ header {
 
 .hero {
   text-align: center;
-  padding: 55px 15px 30px;
+  padding: 45px 15px 25px;
 }
 
 .hero h1 {
@@ -90,31 +104,40 @@ header {
 
 .bow {
   color: #e78bb0;
-  font-size: 25px;
+  font-size: 30px;
 }
 
 nav {
   display: flex;
   gap: 8px;
   overflow-x: auto;
-  padding: 10px 15px 20px;
+  padding: 12px 15px 20px;
   max-width: 1100px;
   margin: auto;
+  position: relative;
+  z-index: 50;
+  pointer-events: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 nav button, .btn {
-  padding: 11px 17px;
-  border-radius: 20px;
+  padding: 12px 18px;
+  border-radius: 25px;
   background: white;
   border: 1px solid #f0d4e1;
   color: #a65e80;
   font-weight: 800;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 nav button.active, .btn.primary {
   background: linear-gradient(135deg,#f3a7c5,#e98bb2);
   color: white;
+}
+
+nav button:hover, .btn:hover {
+  box-shadow: 0 5px 15px #e98caf40;
 }
 
 main {
@@ -123,12 +146,18 @@ main {
   margin: auto;
 }
 
-.page { display: none; }
-.page.active { display: block; animation: fade .4s; }
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+  animation: fade .35s;
+}
 
 @keyframes fade {
-  from {opacity:0; transform:translateY(10px)}
-  to {opacity:1; transform:translateY(0)}
+  from {opacity:0;transform:translateY(10px)}
+  to {opacity:1;transform:translateY(0)}
 }
 
 .panel {
@@ -140,7 +169,9 @@ main {
   box-shadow: 0 10px 30px #b76d8b18;
 }
 
-h2 { color: #b45f88; }
+h2 {
+  color: #b45f88;
+}
 
 .map {
   height: 420px;
@@ -180,7 +211,7 @@ h2 { color: #b45f88; }
 }
 
 @keyframes walk {
-  to { transform: translateY(-7px); }
+  to {transform:translateY(-7px)}
 }
 
 .cards {
@@ -196,24 +227,66 @@ h2 { color: #b45f88; }
   padding: 18px;
 }
 
-.card .emoji { font-size: 38px; }
+.card .emoji {
+  font-size: 38px;
+}
 
 .room {
-  height: 330px;
-  background: linear-gradient(#f8e5ee 0 65%,#d9edcc 65%);
+  height: 360px;
+  background:
+    linear-gradient(#f8e5ee 0 68%,#d9edcc 68%);
   border-radius: 20px;
   position: relative;
   border: 5px solid white;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+.room::before {
+  content: "♡ NOSSA CASINHA ♡";
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #d28ba9;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  pointer-events: none;
 }
 
 .furniture {
   position: absolute;
   font-size: 43px;
-  cursor: pointer;
-  transition: .2s;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  z-index: 5;
+  padding: 5px;
+  border-radius: 15px;
+  transition: filter .15s;
 }
 
-.furniture:hover { transform: scale(1.15); }
+.furniture:active {
+  cursor: grabbing;
+}
+
+.furniture.dragging {
+  cursor: grabbing;
+  z-index: 20;
+  filter: drop-shadow(0 5px 5px #8d597c66);
+  transform: scale(1.12);
+}
+
+.room-hint {
+  text-align: center;
+  color: #ad7691;
+  font-size: 13px;
+  font-weight: 800;
+  margin-top: 12px;
+}
 
 .pet {
   text-align: center;
@@ -239,7 +312,8 @@ h2 { color: #b45f88; }
   display: block;
   height: 100%;
   background: #ed9cbd;
-  width: 80%;
+  width: 70%;
+  transition: width .3s;
 }
 
 .garden {
@@ -291,7 +365,9 @@ h2 { color: #b45f88; }
   font: 500 19px/1.9 Quicksand;
 }
 
-.letter p { margin-bottom: 22px; }
+.letter p {
+  margin-bottom: 22px;
+}
 
 .signature {
   text-align: right;
@@ -324,18 +400,69 @@ footer {
   border-radius: 30px;
   opacity: 0;
   transition: .3s;
-  z-index: 20;
+  z-index: 200;
   pointer-events: none;
+  width: max-content;
+  max-width: 90%;
+  text-align: center;
 }
 
-.toast.show { opacity: 1; }
+.toast.show {
+  opacity: 1;
+}
 
 @media(max-width:600px) {
-  .map { height: 350px; }
-  .map-place { font-size: 11px; padding: 7px; }
-  .photos { gap: 6px; }
-  .photo p { font-size: 11px; }
-  .letter { padding: 18px; font-size: 16px; }
+  header {
+    padding: 12px;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .stats {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+
+  #musicButton {
+    font-size: 12px;
+  }
+
+  .map {
+    height: 350px;
+  }
+
+  .map-place {
+    font-size: 11px;
+    padding: 7px;
+  }
+
+  .room {
+    height: 330px;
+  }
+
+  .furniture {
+    font-size: 38px;
+  }
+
+  .photos {
+    gap: 6px;
+  }
+
+  .photo p {
+    font-size: 11px;
+  }
+
+  .letter {
+    padding: 18px;
+    font-size: 16px;
+  }
 }
 </style>
 </head>
@@ -359,9 +486,10 @@ footer {
   <div class="bow">୨୧ ♡ ୨୧</div>
   <h1>Nosso pequeno universo</h1>
   <p>Um mundo criado com carinho, onde cada flor representa um pedacinho do nosso amor.</p>
+  <div class="bow">♡ ୨୧ ♡</div>
 </div>
 
-<nav>
+<nav id="navigation">
   <button class="active" data-page="mapa">🗺️ Mapa</button>
   <button data-page="casa">🏡 Casa</button>
   <button data-page="mel">🐰 Mel</button>
@@ -374,6 +502,7 @@ footer {
 
 <main>
 
+<!-- MAPA -->
 <section class="page active" id="mapa">
   <div class="panel">
     <h2>🗺️ Nosso mundo</h2>
@@ -418,81 +547,121 @@ footer {
   </div>
 </section>
 
+<!-- CASA -->
 <section class="page" id="casa">
   <div class="panel">
     <h2>🏡 Nossa casinha</h2>
-    <p>Clique nos móveis para mudar a decoração. Cada troca custa 2 moedas.</p>
+    <p>Agora você pode organizar nossa casa do seu jeitinho!</p>
 
-    <div class="room">
-      <span class="furniture" style="left:10%;top:25%" onclick="decorate(this)">🛋️</span>
-      <span class="furniture" style="left:42%;top:25%" onclick="decorate(this)">🧸</span>
-      <span class="furniture" style="right:12%;top:20%" onclick="decorate(this)">🪴</span>
-      <span class="furniture" style="left:22%;bottom:15%" onclick="decorate(this)">🛏️</span>
-      <span class="furniture" style="right:23%;bottom:15%" onclick="decorate(this)">🕯️</span>
+    <div class="room" id="room">
+
+      <span class="furniture" style="left:8%;top:25%">🛋️</span>
+      <span class="furniture" style="left:43%;top:25%">🧸</span>
+      <span class="furniture" style="left:78%;top:20%">🪴</span>
+      <span class="furniture" style="left:20%;top:67%">🛏️</span>
+      <span class="furniture" style="left:68%;top:67%">🕯️</span>
+      <span class="furniture" style="left:45%;top:55%">🎀</span>
+
     </div>
+
+    <div class="room-hint">
+      👆 Segure e arraste os móveis para mudar de lugar.<br>
+      Toque em um móvel para trocar sua decoração!
+    </div>
+
+    <p style="text-align:center">
+      <button class="btn" onclick="resetRoom()">↩️ Organizar casa novamente</button>
+    </p>
   </div>
 </section>
 
+<!-- MEL -->
 <section class="page" id="mel">
   <div class="panel">
     <h2>🐰 Nossa Mel</h2>
+
     <div class="pet">
       <div class="bunny" id="bunny">🐰</div>
       <h3>Mel, nossa pequenina</h3>
       <p id="mood">A Mel está feliz esperando carinho!</p>
-      <div class="bar"><span id="petbar"></span></div>
+
+      <div class="bar">
+        <span id="petbar"></span>
+      </div>
+
+      <p>Felicidade da Mel: <strong id="happinessText">70%</strong></p>
+
       <button class="btn primary" onclick="feed()">🥕 Dar cenourinha</button>
       <button class="btn" onclick="pet()">♡ Fazer carinho</button>
     </div>
   </div>
 </section>
 
+<!-- JARDIM -->
 <section class="page" id="jardim">
   <div class="panel">
     <h2>🌷 Nosso jardim</h2>
     <p>Plante flores para deixar nosso jardim cada vez mais bonito.</p>
+    <p>🌱 Cada flor custa 3 moedas.</p>
+
     <div class="garden" id="garden"></div>
   </div>
 </section>
 
+<!-- MISSÕES -->
 <section class="page" id="missoes">
   <div class="panel">
     <h2>💌 Missões românticas</h2>
+
     <div class="cards">
       <div class="card">
         <div class="emoji">🌸</div>
         <h3>Flores para Maria</h3>
         <p>Plante uma flor no jardim.</p>
-        <button class="btn primary" onclick="mission('flower',plants.length>0,this)">Concluir +8 🪙</button>
+        <button class="btn primary" id="missionFlower"
+          onclick="mission('flower',plants.length>0,this)">
+          Concluir +8 🪙
+        </button>
       </div>
 
       <div class="card">
         <div class="emoji">🐰</div>
         <h3>Cuidar da Mel</h3>
         <p>Deixe nossa coelhinha feliz.</p>
-        <button class="btn primary" onclick="mission('mel',happiness>=75,this)">Concluir +8 🪙</button>
+        <button class="btn primary" id="missionMel"
+          onclick="mission('mel',happiness>=75,this)">
+          Concluir +8 🪙
+        </button>
       </div>
 
       <div class="card">
         <div class="emoji">🤝</div>
         <h3>De mãos dadas</h3>
         <p>Um passeio juntinhos.</p>
-        <button class="btn primary" onclick="mission('hands',held,this)">Concluir +8 🪙</button>
+        <button class="btn primary" id="missionHands"
+          onclick="mission('hands',held,this)">
+          Concluir +8 🪙
+        </button>
       </div>
     </div>
   </div>
 </section>
 
+<!-- JOGOS -->
 <section class="page" id="jogos">
   <div class="panel">
     <h2>🎮 Encontre os pares</h2>
     <p>Encontre os três pares e ganhe 10 moedas!</p>
+
     <div class="cards" id="game" style="grid-template-columns:repeat(3,1fr)"></div>
+
     <p id="gameMessage">Boa sorte, meu amor! ♡</p>
-    <button class="btn" onclick="buildGame()">Jogar novamente</button>
+
+    <button class="btn" onclick="buildGame()">🔄 Jogar novamente</button>
   </div>
 </section>
 
+<!-- LEMBRANÇAS -->
 <section class="page" id="bau">
   <div class="panel">
     <h2>📸 Baú das nossas lembranças</h2>
@@ -517,6 +686,7 @@ footer {
   </div>
 </section>
 
+<!-- CARTA -->
 <section class="page" id="carta">
   <div class="panel">
     <h2>💗 Uma carta para Maria</h2>
@@ -551,10 +721,14 @@ footer {
 
 <div class="toast" id="toast"></div>
 
-<!-- Música: De Janeiro a Janeiro -->
-<div id="musicPlayer" style="position:absolute;width:1px;height:1px;overflow:hidden;left:-9999px"></div>
+<div id="musicPlayer"
+style="position:absolute;width:1px;height:1px;overflow:hidden;left:-9999px"></div>
 
 <script>
+/* =========================
+   DADOS DO JOGO
+========================= */
+
 let coins = 20;
 let day = 1;
 let happiness = 70;
@@ -562,36 +736,112 @@ let plants = [];
 let held = false;
 let completed = [];
 
+const originalFurniture = [
+  '🛋️','🧸','🪴','🛏️','🕯️','🎀'
+];
+
+const furnitureItems = [
+  '🛋️','🧸','🪴','🛏️','🕯️','🌸',
+  '🎀','🪞','🪑','🧺','💐','🖼️',
+  '🧦','🧸','🪟','🌷'
+];
+
+/* =========================
+   NAVEGAÇÃO
+========================= */
+
+function go(id) {
+  const page = document.getElementById(id);
+
+  if (!page) return;
+
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
+
+  document.querySelectorAll('nav button').forEach(b => {
+    b.classList.remove('active');
+  });
+
+  page.classList.add('active');
+
+  const navButton = document.querySelector(
+    `nav button[data-page="${id}"]`
+  );
+
+  if (navButton) {
+    navButton.classList.add('active');
+    navButton.scrollIntoView({
+      behavior: 'smooth',
+      block: 'nearest',
+      inline: 'nearest'
+    });
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
+
+document.getElementById('navigation').addEventListener('click', function(e) {
+  const button = e.target.closest('button[data-page]');
+
+  if (!button) return;
+
+  e.preventDefault();
+  go(button.dataset.page);
+});
+
+/* =========================
+   ATUALIZAÇÃO
+========================= */
+
 function update() {
   document.getElementById('coins').textContent = coins;
   document.getElementById('day').textContent = day;
   document.getElementById('petbar').style.width = happiness + '%';
+  document.getElementById('happinessText').textContent = happiness + '%';
 }
+
+/* =========================
+   MENSAGENS
+========================= */
+
+let toastTimer;
 
 function notify(message) {
-  let t = document.getElementById('toast');
+  const t = document.getElementById('toast');
+
   t.textContent = message;
   t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2300);
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    t.classList.remove('show');
+  }, 2300);
 }
 
-function go(id) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelector(`[data-page="${id}"]`).classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
-}
+/* =========================
+   MOEDAS
+========================= */
 
 function spend(n) {
-  if(coins < n) {
+  if (coins < n) {
     notify('Você precisa de mais moedinhas! 💗');
     return false;
   }
+
   coins -= n;
   update();
+
   return true;
 }
+
+/* =========================
+   MAPA E CASAL
+========================= */
 
 function holdHands() {
   held = true;
@@ -600,65 +850,220 @@ function holdHands() {
 
 function newDay() {
   day++;
-  happiness = Math.max(30,happiness-8);
+  happiness = Math.max(30, happiness - 8);
   update();
   notify('Um novo dia começou! ☀️');
 }
 
+/* =========================
+   CASA E MÓVEIS
+========================= */
+
 function decorate(element) {
-  if(!spend(2)) return;
-  const items = ['🛋️','🧸','🪴','🛏️','🕯️','🌸','🎀','🪞'];
-  let index = items.indexOf(element.textContent);
-  element.textContent = items[(index+1)%items.length];
+  if (!spend(2)) return;
+
+  let index = furnitureItems.indexOf(element.textContent.trim());
+
+  element.textContent =
+    furnitureItems[(index + 1) % furnitureItems.length];
+
   notify('Nossa casa está mais linda! ♡');
 }
 
+/* Arrastar móveis com mouse e toque */
+
+function setupFurniture() {
+  const room = document.getElementById('room');
+
+  let activeFurniture = null;
+  let startX = 0;
+  let startY = 0;
+  let initialLeft = 0;
+  let initialTop = 0;
+  let moved = false;
+
+  room.querySelectorAll('.furniture').forEach(item => {
+
+    item.addEventListener('pointerdown', function(e) {
+      if (e.button !== undefined && e.button !== 0) return;
+
+      e.preventDefault();
+
+      activeFurniture = this;
+      moved = false;
+
+      const roomRect = room.getBoundingClientRect();
+      const itemRect = this.getBoundingClientRect();
+
+      startX = e.clientX;
+      startY = e.clientY;
+
+      initialLeft = itemRect.left - roomRect.left;
+      initialTop = itemRect.top - roomRect.top;
+
+      this.classList.add('dragging');
+
+      this.setPointerCapture(e.pointerId);
+    });
+
+    item.addEventListener('pointermove', function(e) {
+      if (activeFurniture !== this) return;
+
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+
+      if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+        moved = true;
+      }
+
+      if (!moved) return;
+
+      const maxLeft = room.clientWidth - this.offsetWidth;
+      const maxTop = room.clientHeight - this.offsetHeight;
+
+      const newLeft = Math.max(
+        0,
+        Math.min(maxLeft, initialLeft + dx)
+      );
+
+      const newTop = Math.max(
+        0,
+        Math.min(maxTop, initialTop + dy)
+      );
+
+      this.style.left = newLeft + 'px';
+      this.style.top = newTop + 'px';
+    });
+
+    function finishDrag(e) {
+      if (activeFurniture !== item) return;
+
+      item.classList.remove('dragging');
+
+      if (!moved) {
+        decorate(item);
+      } else {
+        notify('Móvel colocado no lugar! 🏡');
+      }
+
+      activeFurniture = null;
+    }
+
+    item.addEventListener('pointerup', finishDrag);
+    item.addEventListener('pointercancel', function() {
+      this.classList.remove('dragging');
+      activeFurniture = null;
+    });
+  });
+}
+
+function resetRoom() {
+  const room = document.getElementById('room');
+  const furniture = room.querySelectorAll('.furniture');
+
+  const positions = [
+    [8,25],[43,25],[78,20],[20,67],[68,67],[45,55]
+  ];
+
+  furniture.forEach((item, i) => {
+    item.style.left = positions[i][0] + '%';
+    item.style.top = positions[i][1] + '%';
+    item.textContent = originalFurniture[i];
+  });
+
+  notify('Nossa casinha está organizada novamente! 💗');
+}
+
+/* =========================
+   CUIDADOS COM A MEL
+========================= */
+
 function feed() {
-  if(!spend(2)) return;
-  happiness = Math.min(100,happiness+15);
-  document.getElementById('mood').textContent = 'A Mel adorou a cenourinha! 🥕';
+  if (!spend(2)) return;
+
+  happiness = Math.min(100, happiness + 15);
+
+  document.getElementById('mood').textContent =
+    'A Mel adorou a cenourinha! 🥕';
+
   document.getElementById('bunny').textContent = '🐰💗';
+
   update();
+  notify('A Mel ficou feliz! ♡');
 }
 
 function pet() {
-  happiness = Math.min(100,happiness+8);
-  document.getElementById('mood').textContent = 'A Mel está muito feliz com o carinho!';
+  happiness = Math.min(100, happiness + 8);
+
+  document.getElementById('mood').textContent =
+    'A Mel está muito feliz com o carinho!';
+
   update();
   notify('Carinho recebido! ♡');
 }
 
+/* =========================
+   JARDIM
+========================= */
+
 function drawGarden() {
   const garden = document.getElementById('garden');
+
   garden.innerHTML = '';
-  for(let i=0;i<6;i++) {
-    let b = document.createElement('button');
+
+  for (let i = 0; i < 6; i++) {
+    const b = document.createElement('button');
+
     b.className = 'plot';
-    b.innerHTML = plants.includes(i) ? '🌷' : '🟫';
+    b.textContent = plants.includes(i) ? '🌷' : '🟫';
+
     b.onclick = () => {
-      if(plants.includes(i)) {
+      if (plants.includes(i)) {
         notify('Essa flor já está plantada!');
         return;
       }
-      if(!spend(3)) return;
+
+      if (!spend(3)) return;
+
       plants.push(i);
+
       drawGarden();
+
       notify('Uma flor nasceu no nosso jardim! 🌷');
     };
+
     garden.appendChild(b);
   }
 }
 
-function mission(id,condition,button) {
-  if(completed.includes(id)) return notify('Missão já concluída!');
-  if(!condition) return notify('Faça a atividade primeiro! ♡');
+/* =========================
+   MISSÕES
+========================= */
+
+function mission(id, condition, button) {
+  if (completed.includes(id)) {
+    return notify('Missão já concluída!');
+  }
+
+  if (!condition) {
+    return notify('Faça a atividade primeiro! ♡');
+  }
+
   completed.push(id);
+
   coins += 8;
+
   button.textContent = '✓ Concluída';
   button.disabled = true;
+
   update();
+
   notify('Missão concluída! +8 moedas ✨');
 }
+
+/* =========================
+   JOGO DE MEMÓRIA
+========================= */
 
 let deck = ['🌷','🌷','💌','💌','🐰','🐰'];
 let first = null;
@@ -668,84 +1073,125 @@ let gameRewarded = false;
 
 function buildGame() {
   const game = document.getElementById('game');
+
   game.innerHTML = '';
+
   first = null;
   locked = false;
   pairs = 0;
   gameRewarded = false;
-  document.getElementById('gameMessage').textContent = 'Encontre todos os pares!';
-  deck.slice().sort(()=>Math.random()-.5).forEach(value => {
-    let b = document.createElement('button');
+
+  document.getElementById('gameMessage').textContent =
+    'Encontre todos os pares! ♡';
+
+  deck.slice().sort(() => Math.random() - 0.5).forEach(value => {
+    const b = document.createElement('button');
+
     b.className = 'btn';
     b.style.height = '85px';
     b.style.fontSize = '27px';
     b.textContent = '❔';
+
     b.onclick = () => {
-      if(locked || b.classList.contains('open') || b.classList.contains('matched')) return;
+      if (
+        locked ||
+        b.classList.contains('open') ||
+        b.classList.contains('matched')
+      ) return;
+
       b.textContent = value;
       b.classList.add('open');
-      if(!first) {
+
+      if (!first) {
         first = b;
         return;
       }
-      if(first.textContent === value) {
+
+      if (first.textContent === value) {
         first.classList.add('matched');
         b.classList.add('matched');
+
         first = null;
         pairs++;
-        if(pairs===3 && !gameRewarded) {
+
+        if (pairs === 3 && !gameRewarded) {
           gameRewarded = true;
           coins += 10;
           update();
-          document.getElementById('gameMessage').textContent = 'Você conseguiu! +10 moedas 💗';
+
+          document.getElementById('gameMessage').textContent =
+            'Você conseguiu! +10 moedas 💗';
         }
+
       } else {
         locked = true;
-        let old = first;
+
+        const old = first;
         first = null;
-        setTimeout(()=>{
+
+        setTimeout(() => {
           old.textContent = '❔';
           b.textContent = '❔';
+
           old.classList.remove('open');
           b.classList.remove('open');
+
           locked = false;
-        },750);
+        }, 750);
       }
     };
+
     game.appendChild(b);
   });
 }
 
-// Música: tenta iniciar automaticamente.
-// Se o navegador bloquear, o botão permite ativar com um toque.
+/* =========================
+   MÚSICA
+========================= */
+
 let musicStarted = false;
 
 function startMusic() {
-  if(musicStarted) return;
+  if (musicStarted) return;
+
   musicStarted = true;
+
   const iframe = document.createElement('iframe');
+
   iframe.width = '1';
   iframe.height = '1';
+
   iframe.allow = 'autoplay; encrypted-media';
-  iframe.src = 'https://www.youtube-nocookie.com/embed/0CEkbD3nepI?autoplay=1&loop=1&playlist=0CEkbD3nepI';
+
+  iframe.src =
+    'https://www.youtube-nocookie.com/embed/0CEkbD3nepI?autoplay=1&loop=1&playlist=0CEkbD3nepI';
+
   document.getElementById('musicPlayer').appendChild(iframe);
+
   document.getElementById('musicButton').textContent = '♫ Tocando';
 }
 
-document.getElementById('musicButton').onclick = startMusic;
+document.getElementById('musicButton').addEventListener('click', startMusic);
 
-// Tentativa de reprodução automática.
+/* =========================
+   INICIALIZAÇÃO
+========================= */
+
 window.addEventListener('load', () => {
-  startMusic();
   drawGarden();
   buildGame();
+  setupFurniture();
   update();
 });
 
-// Alguns navegadores só permitem áudio depois do primeiro toque.
+/* Tentativa de iniciar a música após interação.
+   Alguns navegadores bloqueiam autoplay sem toque. */
+
 document.addEventListener('pointerdown', () => {
   startMusic();
-}, {once:true});
+}, { once: true });
+
 </script>
+
 </body>
 </html>
